@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Carrito</title>
+    <style>
+        body { font-family: "Segoe UI", Tahoma, sans-serif; background: #3a3a3a; color: #fff; margin: 0; }
+        .container { max-width: 800px; margin: 40px auto; background: #2f2f2f; padding: 25px; border-radius: 10px; }
+        h2 { text-align: center; color: #ffd700; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; text-align: center; border-bottom: 1px solid #444; }
+        th { background: #444; }
+        button { padding: 10px; background: #ff4444; color: #fff; border: none; border-radius: 6px; cursor: pointer; }
+        button:hover { background: #cc0000; }
+        .confirmar { margin-top: 20px; padding: 12px; width: 100%; background: #ffd700; color: #000; font-weight: bold; border-radius: 6px; cursor: pointer; }
+        .confirmar:hover { background: #e0b800; }
+        a.volver { display: block; margin-top: 20px; text-align: center; color: #ff4444; text-decoration: none; }
+        .opciones { margin-top: 20px; }
+        .opciones label { margin-right: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>🛒 Tu Carrito</h2>
+        {% if carrito %}
+        <form method="POST" action="{{ url_for('hacer_pedido') }}">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Cantidad</th>
+                        <th>Precio</th>
+                        <th>Subtotal</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in carrito %}
+                    <tr>
+                        <td>{{ item.nombre }}</td>
+                        <td>{{ item.cantidad }}</td>
+                        <td>${{ "{:,.0f}".format(item.precio).replace(",", ".") }}</td>
+                        <td>${{ "{:,.0f}".format(item.precio * item.cantidad).replace(",", ".") }}</td>
+                        <td>
+                            <a href="{{ url_for('eliminar_carrito', id_producto=item.id_producto) }}">
+                                <button type="button">❌</button>
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            
+            <h3>Total: ${{ "{:,.0f}".format(total).replace(",", ".") }}</h3>
+            
+            <!-- Opción de entrega -->
+            <div class="opciones">
+                <h4>📍 Tipo de entrega</h4>
+                <label>
+                    <input type="radio" name="tipo_entrega" value="mesa" checked>
+                    Comer en mesa
+                </label>
+                <label>
+                    <input type="radio" name="tipo_entrega" value="domicilio">
+                    A domicilio
+                </label>
+            </div>
+
+            <!-- Select de mesas (solo si elige mesa) -->
+            <div id="seleccion-mesa">
+                <label for="cod_mesa">Selecciona Mesa</label>
+                <select name="cod_mesa">
+                    <option value="">-- Selecciona una mesa --</option>
+                    {% for mesa in mesas %}
+                        <option value="{{ mesa.id_mesa }}">Mesa {{ mesa.numero }} - Capacidad: {{ mesa.capacidad }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Método de pago -->
+            <div class="opciones">
+                <h4>💳 Método de pago</h4>
+                <label>
+                    <input type="radio" name="metodo_pago" value="efectivo" checked>
+                    Efectivo
+                </label>
+                <label>
+                    <input type="radio" name="metodo_pago" value="tarjeta">
+                    Tarjeta
+                </label>
+                <label>
+                    <input type="radio" name="metodo_pago" value="nequi">
+                    Nequi
+                </label>
+            </div>
+
+            <button type="submit" class="confirmar">✅ Confirmar Pedido</button>
+        </form>
+        {% else %}
+        <p>Tu carrito está vacío.</p>
+        {% endif %}
+        <a href="{{ url_for('cliente_dashboard') }}" class="volver">⬅ Volver</a>
+    </div>
+
+    <script>
+        // Mostrar/ocultar mesas según el tipo de entrega
+        const radios = document.querySelectorAll('input[name="tipo_entrega"]');
+        const mesaDiv = document.getElementById("seleccion-mesa");
+
+        radios.forEach(radio => {
+            radio.addEventListener("change", () => {
+                if (radio.value === "mesa") {
+                    mesaDiv.style.display = "block";
+                } else {
+                    mesaDiv.style.display = "none";
+                }
+            });
+        });
+    </script>
+</body>
+</html>
