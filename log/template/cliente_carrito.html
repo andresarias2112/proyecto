@@ -23,7 +23,8 @@
     <div class="container">
         <h2>🛒 Tu Carrito</h2>
         {% if carrito %}
-        <form method="POST" action="{{ url_for('hacer_pedido') }}">
+        <!-- ✅ Aquí agregamos la función confirmarPedido -->
+        <form method="POST" action="{{ url_for('hacer_pedido') }}" onsubmit="return confirmarPedido()">
 
             <table>
                 <thead>
@@ -117,6 +118,12 @@
                 }
             });
         });
+
+        // ✅ Función que muestra el alert al confirmar pedido
+        function confirmarPedido() {
+            alert("✅ Pedido realizado con éxito. Puedes verlo en la sección 'Mis Pedidos'.");
+            return true; // deja que el formulario se envíe normalmente
+        }
     </script>
 </body>
 </html>

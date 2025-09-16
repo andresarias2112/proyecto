@@ -71,7 +71,8 @@
 <body>
     <div class="container">
         <h2>📅 Hacer Reserva</h2>
-        <form method="POST" action="{{ url_for('cliente_reservar') }}">
+        <!-- ✅ Al enviar el form mostramos un alert -->
+        <form method="POST" action="{{ url_for('cliente_reservar') }}" onsubmit="return confirmarReserva()">
             <label for="fecha">Fecha</label>
             <input type="date" id="fecha" name="fecha" required>
             
@@ -97,5 +98,13 @@
         </form>
         <a href="{{ url_for('cliente_dashboard') }}">⬅ Volver</a>
     </div>
+
+    <script>
+        // ✅ Alerta cuando se envía la reserva
+        function confirmarReserva() {
+            alert("✅ Tu reserva se ha realizado con éxito. Puedes revisarla en la sección 'Mis reservas'.");
+            return true; // deja que el formulario se envíe
+        }
+    </script>
 </body>
 </html>

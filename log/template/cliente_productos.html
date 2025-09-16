@@ -10,7 +10,7 @@
         .productos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-top: 30px; }
         .card { background: #2f2f2f; border-radius: 10px; padding: 15px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.4); }
         .card img { width: 100%; height: 150px; object-fit: cover; border-radius: 8px; }
-        .btn { margin-top: 10px; display: block; padding: 10px; background: #ffd700; color: #000; font-weight: bold; border-radius: 6px; text-decoration: none; }
+        .btn { margin-top: 10px; display: block; padding: 10px; background: #ffd700; color: #000; font-weight: bold; border-radius: 6px; text-decoration: none; cursor: pointer; }
         .btn:hover { background: #e0b800; }
         a.volver { display: block; margin-top: 20px; text-align: center; color: #ff4444; text-decoration: none; }
     </style>
@@ -24,7 +24,8 @@
                 <img src="{{ p.imagen if p.imagen else url_for('static', filename='no-image.png') }}" alt="{{ p.nombre }}">
                 <h3>{{ p.nombre }}</h3>
                 <p>Precio: ${{ "{:,.0f}".format(p.precio).replace(",", ".") }}</p>
-                <form method="POST" action="{{ url_for('agregar_carrito', id_producto=p.id_producto) }}">
+                <!-- ✅ Al enviar el form mostramos un alert -->
+                <form method="POST" action="{{ url_for('agregar_carrito', id_producto=p.id_producto) }}" onsubmit="return confirmarAgregar('{{ p.nombre }}')">
                     <input type="number" name="cantidad" value="1" min="1" style="width:60px;">
                     <button type="submit" class="btn">🛒 Agregar</button>
                 </form>
@@ -33,5 +34,14 @@
         </div>
         <a href="{{ url_for('cliente_dashboard') }}" class="volver">⬅ Volver</a>
     </div>
+
+    <script>
+        // ✅ Muestra un alert con el nombre del producto
+        function confirmarAgregar(nombreProducto) {
+            alert("✅ " + nombreProducto + " se añadió al carrito.");
+            return true; // deja que el formulario se envíe
+        }
+    </script>
 </body>
 </html>
+v
